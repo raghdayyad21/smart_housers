@@ -10,8 +10,14 @@ import 'package:smart_housers/widget/section_widget.dart';
 import 'package:smart_housers/widget/services_widget.dart';
 
 class ProfileWidget extends StatelessWidget {
-  const ProfileWidget({super.key});
-
+  
+   ProfileWidget({super.key});
+   List<String> servicesName = [
+    'electrical',
+    'educational',
+    'plumbing',
+    'painting',
+   ];
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -143,7 +149,8 @@ class ProfileWidget extends StatelessWidget {
       
          ,SizedBox(height: 20,),
          section_widget(title: 'Services', onTub: () {
-            Navigator.pushNamed(context, AppRoutes.services);
+            Navigator.pushNamed(context, AppRoutes.services,arguments: servicesName
+            );
          },)
       ,SizedBox(height: 20,)
        ,Column(
