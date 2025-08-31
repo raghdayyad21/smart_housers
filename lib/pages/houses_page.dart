@@ -13,17 +13,20 @@ class HousesPage extends StatelessWidget {
 
       appBar:AppBar(title:Text('Houses')),
 
-      body: GridView.builder(gridDelegate:  const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount:3, 
-            crossAxisSpacing: 5, 
-            mainAxisSpacing: 10, 
-             childAspectRatio: 0.8, 
-          ), 
-          itemCount: houses.length,
-           itemBuilder: (context, index) {
-          return HousersWidget(housesName: houses[index]);
-          }, 
-      
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: GridView.builder(gridDelegate:  const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount:3, 
+              crossAxisSpacing: 5, 
+              mainAxisSpacing: 10, 
+               childAspectRatio: 0.8, 
+            ), 
+            itemCount: houses.length,
+             itemBuilder: (context, index) {
+            return HousersWidget(housesName: houses[index]);
+            }, 
+        
+        ),
       ),
     );
   }

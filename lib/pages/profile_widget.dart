@@ -146,7 +146,7 @@ class ProfileWidget extends StatelessWidget {
               child: Column(
                 spacing: 10,
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [CircleAvatar(radius: 25,child:Icon(AppConstants.addIcon.icon) ,backgroundColor:AppConstants.primaryColor,),Text('Add \n Workers ',style:GoogleFonts.poppins(fontSize: 14,fontWeight: FontWeight.bold,),overflow:TextOverflow.ellipsis,textAlign: TextAlign.center,)],),
+                children: [CircleAvatar(radius: 25,child:Icon(Icons.add,color: Colors.white,) ,backgroundColor:AppConstants.primaryColor,),Text('Add \n Workers ',style:GoogleFonts.poppins(fontSize: 14,fontWeight: FontWeight.bold,),overflow:TextOverflow.ellipsis,textAlign: TextAlign.center,)],),
             ),)
              ,     HousersWidget(housesName: housesName[0])    ,
                    HousersWidget(housesName: housesName[1],)    ,
