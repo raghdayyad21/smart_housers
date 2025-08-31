@@ -18,8 +18,15 @@ class ProfileWidget extends StatelessWidget {
     'plumbing',
     'painting',
    ];
+   List<String> housesName = [
+   'Tobial \n teef',
+    'Queen \n Needle',
+    'Joan \n Blessing' ,
+    'Raghd \n ayyad'
+   ];
   @override
   Widget build(BuildContext context) {
+    String email =ModalRoute.of(context)!.settings.arguments as String;
     return MaterialApp(
       debugShowCheckedModeBanner: false,
     theme: ThemeData(
@@ -65,7 +72,7 @@ class ProfileWidget extends StatelessWidget {
          Column(
           crossAxisAlignment: CrossAxisAlignment.start,
            spacing: 5,
-          children: [Text('Adewale Taiwo',style: TextStyle(fontSize: 20,color: Colors.black,),),Text('House Manager',style: TextStyle(color: AppConstants.primaryColor,fontSize:14 ,fontWeight: FontWeight.bold),)],)
+          children: [Text('Adewale Taiwo',style: TextStyle(fontSize: 20,color: Colors.black,),),Text('House Manager',style: TextStyle(color: AppConstants.primaryColor,fontSize:14 ,fontWeight: FontWeight.bold),),Text(email,style: TextStyle(color: Colors.black),)],)
         ]
         ,)
         ,
@@ -119,7 +126,9 @@ class ProfileWidget extends StatelessWidget {
            ]),
          
       
-        section_widget(title: 'Houses')
+        section_widget(title: 'Houses', onTub: () {
+          Navigator.pushNamed(context, AppRoutes.houses,arguments: housesName);
+        },)
        ,SizedBox(height: 20,)
        ,SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -139,10 +148,10 @@ class ProfileWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [CircleAvatar(radius: 25,child:Icon(AppConstants.addIcon.icon) ,backgroundColor:AppConstants.primaryColor,),Text('Add \n Workers ',style:GoogleFonts.poppins(fontSize: 14,fontWeight: FontWeight.bold,),overflow:TextOverflow.ellipsis,textAlign: TextAlign.center,)],),
             ),)
-             ,     HousersWidget(housesName: 'Tobial \n teef')    ,
-                   HousersWidget(housesName: 'Queen \n Needle',)    ,
-                   HousersWidget(housesName: 'Joan \n Blessing' ,)    ,
-                   HousersWidget(housesName: 'Queen \n Needle')    ,
+             ,     HousersWidget(housesName: housesName[0])    ,
+                   HousersWidget(housesName: housesName[1],)    ,
+                   HousersWidget(housesName:housesName[2] ,)    ,
+                   HousersWidget(housesName: housesName[3])    ,
             ],
             ),
        )

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:smart_housers/helper/routes.dart';
+import 'package:smart_housers/pages/houses_page.dart';
 import 'package:smart_housers/pages/login.dart';
 import 'package:smart_housers/pages/profile_widget.dart';
 import 'package:smart_housers/pages/services_page.dart';
@@ -21,6 +22,7 @@ void main() {
         AppRoutes.dash: (context) => ProfileWidget(),
         AppRoutes.services: (context) => ServicesPage(),
         AppRoutes.signup: (context) => Sign_up(),
+        AppRoutes.houses: (context) => HousesPage(),
 
     },
   debugShowCheckedModeBanner: false,

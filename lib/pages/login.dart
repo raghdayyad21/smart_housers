@@ -10,12 +10,9 @@ import 'package:smart_housers/widget/custom_text_feild.dart';
 class login_page extends StatelessWidget {
 
       login_page({super.key});
+    
       final GlobalKey<FormState>_forKey=GlobalKey<FormState>();
-
- 
-
-
-
+       String? email ='';
   @override
   Widget build(BuildContext context) {
 
@@ -44,6 +41,7 @@ class login_page extends StatelessWidget {
                       SizedBox(height: 40),
                       CustomTextFeild(
                       customValidaor: (value) {
+                        email=value;
                         if(value!.isEmpty) return'enter valid email';
                         if(!value.contains('@')) return'your email not contains @';
                         if(!value.contains('.com')) return'your email not contains .com';
@@ -108,7 +106,8 @@ login(BuildContext context){
       _forKey.currentState!.reset();
       Navigator.pushReplacementNamed(
         context,
-       AppRoutes.dash
+       AppRoutes.dash,
+       arguments: email
       );
     }
    //String email= emailCat.text;
