@@ -1,6 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:smart_housers/helper/constants.dart';
+import 'package:smart_housers/helper/routes.dart';
+import 'package:smart_housers/pages/services_page.dart';
 import 'package:smart_housers/widget/feedbacks_widget.dart';
 import 'package:smart_housers/widget/housers_widget.dart';
 import 'package:smart_housers/widget/section_widget.dart';
@@ -139,7 +142,9 @@ class ProfileWidget extends StatelessWidget {
        )
       
          ,SizedBox(height: 20,),
-         section_widget(title: 'Services',)
+         section_widget(title: 'Services', onTub: () {
+            Navigator.pushNamed(context, AppRoutes.services);
+         },)
       ,SizedBox(height: 20,)
        ,Column(
         spacing: 15,

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:smart_housers/helper/constants.dart';
+import 'package:smart_housers/helper/routes.dart';
 import 'package:smart_housers/pages/login.dart';
 import 'package:smart_housers/pages/profile_widget.dart';
 import 'package:smart_housers/widget/custom_text_feild.dart';
@@ -107,13 +108,9 @@ class Sign_up extends StatelessWidget {
                     Text('you  have an account ? '),
                     TextButton(
                       onPressed: () {
-                        Navigator.pushReplacement(
+                        Navigator.pushReplacementNamed(
                           context,
-                          MaterialPageRoute(
-                            builder: (context) {
-                              return login_page();
-                            },
-                          ),
+                          AppRoutes.login
                         );
                       },
                       child: Text(' login ' ,style: TextStyle(color: AppConstants.primaryColor,fontSize: 15),),
@@ -133,13 +130,9 @@ class Sign_up extends StatelessWidget {
     _signUp(BuildContext context) {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.reset();
-      Navigator.pushReplacement(
+      Navigator.pushReplacementNamed(
         context,
-        MaterialPageRoute(
-          builder: (context) {
-            return ProfileWidget();
-          },
-        ),
+         AppRoutes.dash
       );
     }
   }

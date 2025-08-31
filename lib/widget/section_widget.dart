@@ -5,9 +5,13 @@ import 'package:smart_housers/pages/services_page.dart';
 
 class section_widget extends StatelessWidget {
    String title;
+   void Function()? onTub;
+
    section_widget({
-    required this.title
+    required this.title,
+    this.onTub
   }
+  
   );
 
   @override
@@ -16,12 +20,11 @@ class section_widget extends StatelessWidget {
     
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       
-      children: [Text(title,style: GoogleFonts.poppins(fontSize: 16,fontWeight: FontWeight.bold),),GestureDetector(
-        onTap: (){
-          Navigator.push(context, CupertinoDialogRoute(builder: (context) {
-            return ServicesPage();
-          }, context: context));
-        },
+      children: [Text(title,style: GoogleFonts.poppins(fontSize: 16,fontWeight: FontWeight.bold),),
+      
+      GestureDetector(
+        onTap: onTub,
+      
         child: Text('All',style: GoogleFonts.poppins(fontSize: 16,fontWeight: FontWeight.bold,color:Color(0xffEF4637)),))],);
   }
 }

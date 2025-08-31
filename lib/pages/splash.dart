@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:smart_housers/helper/constants.dart';
+import 'package:smart_housers/helper/routes.dart';
 import 'package:smart_housers/pages/login.dart';
 import 'package:smart_housers/pages/profile_widget.dart';
 
@@ -49,13 +50,8 @@ class SplashScreen extends StatelessWidget {
 
             ElevatedButton(
               onPressed: () {
-                Navigator.of(context).pushReplacement(
-                  CupertinoPageRoute(
-                    builder: (context) {
-                      return login_page();
-                    },
-                  ),
-                );
+                Navigator.pushReplacementNamed(context,AppRoutes.login);
+                 
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
